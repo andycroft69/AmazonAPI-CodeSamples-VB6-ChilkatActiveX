@@ -1,8 +1,11 @@
 ' Code to get an access TOKEN from Amazon to support further calls (via a REFRESH)
 ' Will save the access token to a file that can be used until the token expires
 ' REQUIRES LWA Client ID and LWA Secret from Development Authorisation on Amazon (see << >> below)
+' REQUIRES passing the REFRESH token from Amazon
 
-Public Function getamazonaccesstoken() As String
+Public Function getamazonaccesstoken(refresh_token as string) As String
+
+    Const authserver = "api.amazon.com"
 
     Dim rest As New ChilkatRest
 
