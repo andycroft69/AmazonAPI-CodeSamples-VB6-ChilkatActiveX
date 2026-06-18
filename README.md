@@ -9,7 +9,7 @@ They are taken from a working environment!
 You will need to provide your own credentials to talk to the Amazon API
 
 References:
-  Chilkat - https://www.chilkatsoft.com/
-  AmazonSPI Docs - https://developer-docs.amazon.com/sp-api
+1. Chilkat - https://www.chilkatsoft.com/
+2. AmazonSPI Docs - https://developer-docs.amazon.com/sp-api
 
 AC
