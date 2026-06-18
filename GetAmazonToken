@@ -1,0 +1,46 @@
+' Code to get an access TOKEN from Amazon to support further calls (via a REFRESH)
+' Will save the access token to a file that can be used until the token expires
+' REQUIRES LWA Client ID and LWA Secret from Development Authorisation on Amazon (see << >> below)
+
+Public Function getamazonaccesstoken() As String
+
+    Dim rest As New ChilkatRest
+
+    ' connect to authserver on port 443 with autoreconnect and btls
+    success = rest.Connect(authserver, 443, 1, 1) 
+    success = rest.AddHeader("Content-Type", "application/x-www-form-urlencoded;charset=UTF-8")
+    
+    success = rest.AddQueryParam("grant_type", "refresh_token")
+    success = rest.AddQueryParam("refresh_token", refresh_token)
+    success = rest.AddQueryParam("client_id", <<lwa_client_id>>)
+    success = rest.AddQueryParam("client_secret", <<lwa_secret_id>>)
+    
+    ' Request the token in JSON from Amazon
+    Dim responsejson As String
+    responsejson = rest.FullRequestFormUrlEncoded("POST", "/auth/o2/token")
+    If (rest.LastMethodSuccess <> 1) Then
+        ' If we get a failure then print the last error for debugging and exit with a blank return value
+        Debug.Print rest.LastErrorText
+        Exit Function
+    End If
+    
+    Dim json As New ChilkatJsonObject
+    success = json.Load(responsejson)
+
+    ' Will check to see if the JSON does not have an expires_on and if necessary creates one from an expires_in
+    If (json.HasMember("expires_on") = 0) Then
+        Dim dtExpire As New CkDateTime
+        success = dtExpire.SetFromCurrentSystemTime()
+        success = dtExpire.AddSeconds(json.IntOf("expires_in"))
+        success = json.AppendString("expires_on", dtExpire.GetAsUnixTimeStr(0))
+    End If
+    
+    ' Save the full JSON access token response to a file.
+    If (json.HasMember("token_type") = 1) Then
+        success = json.WriteFile(app.path + "\amazon-access-token.json")
+    End If
+
+    ' Return the access token to the caller
+    getamazonaccesstoken = json.StringOf("access_token")
+
+End Function
