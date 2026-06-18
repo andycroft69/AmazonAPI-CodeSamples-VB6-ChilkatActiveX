@@ -1,0 +1,26 @@
+' Amazon Marketplace ID's as Constants
+' Many calls to the API require you to specify 1 or more marketplac's you are selling on
+
+Public Const MarketplaceID_CA = "A2EUQ1WTGCTBG2"    'Canada
+Public Const MarketplaceID_US = "ATVPDKIKX0DER"     'United States of America
+Public Const MarketplaceID_MX = "A1AM78C64UM0Y8"    'Mexico
+Public Const MarketplaceID_BR = "A2Q3Y263D00KWC"    'Brazil
+Public Const MarketplaceID_IE = "A28R8C7NBKEWEA"    'Ireland
+Public Const MarketplaceID_ES = "A1RKKUPIHCS9HS"    'Spain
+Public Const MarketplaceID_UK = "A1F83G8C2ARO7P"    'United Kingdom
+Public Const MarketplaceID_FR = "A13V1IB3VIYZZH"    'France
+Public Const MarketplaceID_BE = "AMEN7PMS3EDWL"     'Belgium
+Public Const MarketplaceID_NL = "A1805IZSGTT6HS"    'Netherlands
+Public Const MarketplaceID_DE = "A1PA6795UKMFR9"    'Germany
+Public Const MarketplaceID_IT = "APJ6JRA9NG5V4"     'Italy
+Public Const MarketplaceID_SE = "A2NODRKZP88ZB9"    'Sweden
+Public Const MarketplaceID_ZA = "AE08WJ6YKNBMC"     'South Africa
+Public Const MarketplaceID_PL = "A1C3SOZRARQ6R3"    'Poland
+Public Const MarketplaceID_EG = "ARBP9OOSHTCHU"     'Egypt
+Public Const MarketplaceID_TR = "A33AVAJ2PDY3EV"    'Turkey
+Public Const MarketplaceID_SA = "A17E79C6D8DWNP"    'Saudi Arabia
+Public Const MarketplaceID_AE = "A2VIGQ35RCS4UG"    'United Arab Emirates
+Public Const MarketplaceID_IN = "A21TJRUUN4KGV"     'India
+Public Const MarketplaceID_SG = "A19VAU5U5O7RUS"    'Singapore
+Public Const MarketplaceID_AU = "A39IBJ37TRP1C6"    'Australia
+Public Const MarketplaceID_JP = "A1VC38T7YXB528"    'Japan
